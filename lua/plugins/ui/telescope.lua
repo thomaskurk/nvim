@@ -22,7 +22,7 @@ return {
 				horizontal = { preview_width = 0.6 },
 			},
 			border = true,
-			borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
+			borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
 			prompt_prefix = "   ",
 			selection_caret = "  ",
 			entry_prefix = "  ",

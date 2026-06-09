@@ -6,20 +6,10 @@ return {
 		opts = {
 			formatters_by_ft = {
 				lua = { "stylua" },
-				python = { "black" },
-				javascript = { "prettier" },
-				typescript = { "prettier" },
-				javascriptreact = { "prettier" },
-				typescriptreact = { "prettier" },
 				json = { "prettier" },
-				html = { "prettier" },
 				css = { "prettier" },
-				c = { "clang-format" },
-				cpp = { "clang-format" },
-				cs = { "clang-format" },
 				qml = { "qmlformat" },
-				markdown = { "prettier" },
-				yaml = { "prettier" },
+				python = { "black" },
 			},
 			format = {
 				lsp_fallback = false,

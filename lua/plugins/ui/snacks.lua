@@ -1,14 +1,14 @@
 return {
 	{
 		"folke/snacks.nvim",
-		priority = 1000,
+		--		priority = 1000,
 		opts = {
 			indent = {
 				enabled = true,
 				char = "│",
 				scope = {
-                    underline = true,
-                    enabled = true,
+					underline = true,
+					enabled = true,
 				},
 			},
 			dashboard = {
@@ -43,7 +43,7 @@ return {
 						},
 						{ icon = " ", key = "z", desc = "Zoxide", action = ":lua Snacks.picker.zoxide()" },
 						{ icon = " ", key = "p", desc = "Projects/Repos", action = ":lua Snacks.picker.projects()" },
-                        { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy" },
+						{ icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy" },
 						{
 							icon = " ",
 							key = "c",
@@ -54,63 +54,5 @@ return {
 				},
 			},
 		},
-		config = function(_, opts)
-			require("snacks").setup(opts)
-
-			vim.defer_fn(function()
-				local dashboard_groups = {
-					"SnacksDashboard",
-					"SnacksDashboardTitle",
-					"SnacksDashboardIcon",
-					"SnacksDashboardDesc",
-					"SnacksDashboardKey",
-					"SnacksDashboardHeader",
-					"SnacksDashboardFooter",
-				}
-
-				for _, group in ipairs(dashboard_groups) do
-					local success = pcall(vim.api.nvim_get_hl, 0, { name = group })
-					if not success then
-						vim.api.nvim_set_hl(0, group, {})
-					end
-				end
-			end, 50)
-
-			-- Force set laststatus to 0 for dashboard only
-			vim.api.nvim_create_autocmd("FileType", {
-				pattern = "snacks_dashboard",
-				callback = function()
-					vim.opt_local.laststatus = 0
-					pcall(vim.cmd.LualineHide)
-					vim.opt_local.statusline = ""
-				end,
-			})
-
-			vim.api.nvim_create_autocmd("BufLeave", {
-				pattern = "snacks_dashboard",
-				callback = function()
-					vim.opt.laststatus = 3
-					pcall(vim.cmd.LualineResume)
-				end,
-			})
-
-			vim.api.nvim_create_autocmd("User", {
-				pattern = "SnacksDashboardOpened",
-				callback = function()
-					vim.opt_local.laststatus = 0
-					pcall(vim.cmd.LualineHide)
-					vim.opt.fillchars:append({ eob = " " })
-				end,
-			})
-
-			vim.api.nvim_create_autocmd("User", {
-				pattern = "SnacksDashboardClosed",
-				callback = function()
-					vim.opt.laststatus = 3
-					pcall(vim.cmd.LualineResume)
-					vim.opt.fillchars:remove({ eob = " " })
-				end,
-			})
-		end,
 	},
 }

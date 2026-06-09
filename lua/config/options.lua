@@ -1,6 +1,10 @@
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 -- line
 vim.opt.relativenumber = true
 vim.opt.number = true
+vim.opt.showtabline = 0
 
 -- tabs = 4 spaces
 vim.opt.tabstop = 4
@@ -91,9 +95,9 @@ vim.diagnostic.config({
 	},
 })
 
--- highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
-	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+    desc = "Highlight on yanked text",
+    group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
 	callback = function()
 		vim.hl.on_yank()
 	end,

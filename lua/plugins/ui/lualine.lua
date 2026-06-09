@@ -20,7 +20,6 @@ return {
 								filename = "[No Name]"
 							end
 
-							-- Try to get git branch
 							local branch = nil
 							local handle = io.popen("git branch --show-current 2>/dev/null")
 							if handle then
@@ -29,9 +28,9 @@ return {
 							end
 
 							if branch and branch ~= "" then
-								return " " .. " " .. "" .. branch .. "  " .. "  " .. filename
+								return " " .. "" .. branch .. "  " .. "󰈔 " .. filename
 							else
-								return " " .. filename
+								return "󰈔 " .. filename
 							end
 						end,
 						separator = { left = "", right = "" },

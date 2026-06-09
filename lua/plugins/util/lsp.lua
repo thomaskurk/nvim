@@ -12,7 +12,13 @@ return {
 		dependencies = { "williamboman/mason.nvim" },
 		config = function()
 			require("mason-lspconfig").setup({
-				ensure_installed = { "lua_ls", "pyright", "ts_ls", "clangd" }, --"csharp_ls"
+				ensure_installed = {
+					"lua_ls",
+					"jsonls",
+					"cssls",
+					"pyright",
+				},
+
 				automatic_installation = true,
 			})
 		end,
@@ -22,15 +28,29 @@ return {
 		dependencies = { "williamboman/mason-lspconfig.nvim" },
 		config = function()
 			local border = {
+				{ "╭", "FloatBorder" },
 				{ "─", "FloatBorder" },
+				{ "╮", "FloatBorder" },
 				{ "│", "FloatBorder" },
+				{ "╯", "FloatBorder" },
 				{ "─", "FloatBorder" },
+				{ "╰", "FloatBorder" },
 				{ "│", "FloatBorder" },
-				{ "┌", "FloatBorder" },
-				{ "┐", "FloatBorder" },
-				{ "┘", "FloatBorder" },
-				{ "└", "FloatBorder" },
 			}
+
+			local orig_hover = vim.lsp.buf.hover
+			vim.lsp.buf.hover = function(opts)
+				opts = opts or {}
+				opts.border = border
+				return orig_hover(opts)
+			end
+
+			local orig_signature = vim.lsp.buf.signature_help
+			vim.lsp.buf.signature_help = function(opts)
+				opts = opts or {}
+				opts.border = border
+				return orig_signature(opts)
+			end
 
 			vim.lsp.config.lua_ls = {
 				cmd = { "lua-language-server" },
@@ -49,6 +69,32 @@ return {
 				},
 			}
 
+			vim.lsp.config.jsonls = {
+				cmd = { "vscode-json-language-server", "--stdio" },
+				filetypes = { "json", "jsonc" },
+				root_markers = { ".git", "package.json" },
+			}
+
+			vim.lsp.config.cssls = {
+				cmd = { "vscode-css-language-server", "--stdio" },
+				filetypes = { "css", "scss", "sass" },
+				root_markers = { ".git", "package.json" },
+			}
+
+			--vim.lsp.config.qmlls = {
+			--	cmd = { "qmlls" },
+			--	filetypes = { "qml" },
+			--	root_markers = { ".git", "CMakeLists.txt", "*.qmlproject" },
+			--	settings = {
+			--		qt = {
+			--			diagnostics = {
+			--				unknownProperty = false,
+			--				missingImport = false,
+			--			},
+			--		},
+			--	},
+			--}
+
 			vim.lsp.config.pyright = {
 				cmd = { "pyright-langserver", "--stdio" },
 				filetypes = { "python" },
@@ -64,43 +110,10 @@ return {
 				},
 			}
 
-			vim.lsp.config.ts_ls = {
-				cmd = { "typescript-language-server", "--stdio" },
-				filetypes = {
-					"javascript",
-					"javascriptreact",
-					"javascript.jsx",
-					"typescript",
-					"typescriptreact",
-					"typescript.tsx",
-				},
-				root_markers = { "package.json", "tsconfig.json", ".git" },
-			}
-
-			vim.lsp.config.clangd = {
-				cmd = { "clangd" },
-				filetypes = { "c", "cpp", "objc", "objcpp" },
-				root_markers = { ".clangd", "compile_commands.json", "compile_flags.txt", ".git" },
-			}
-
-			--vim.lsp.config.csharp_ls = {
-			--	cmd = { "csharp-ls" },
-			--	filetypes = { "cs" },
-			--	root_markers = { ".git", "*.sln", "*.csproj" },
-			--}
-
-			local orig_hover = vim.lsp.buf.hover
-			vim.lsp.buf.hover = function(opts)
-				opts = opts or {}
-				opts.border = border
-				return orig_hover(opts)
-			end
-
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 				callback = function(ev)
 					local opts = { buffer = ev.buf }
-
 					vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
 					vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
 					vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
@@ -112,7 +125,7 @@ return {
 				end,
 			})
 
-			vim.lsp.enable("lua_ls", "pyright", "ts_ls")
+			vim.lsp.enable("lua_ls", "jsonls", "cssls", "pyright")
 
 			vim.diagnostic.config({
 				virtual_lines = false,
