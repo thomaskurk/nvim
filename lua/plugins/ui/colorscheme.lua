@@ -16,11 +16,11 @@ local function apply_transparency()
 end
 return {
 	{
-		"folke/tokyonight.nvim",
+		"everviolet/nvim",
 		lazy = false,
 		priority = 1000,
 		config = function()
-			vim.cmd.colorscheme("tokyonight-moon")
+			vim.cmd.colorscheme("evergarden-winter")
 			apply_transparency()
 		end,
 	},

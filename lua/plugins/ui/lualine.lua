@@ -10,7 +10,7 @@ return {
 			},
 			sections = {
 				lualine_a = {
-					{ "mode", separator = { left = "", right = "" }, right_padding = 2 },
+					{ "mode", icon = "", separator = { left = "", right = "" }, right_padding = 2 },
 				},
 				lualine_b = {
 					{
@@ -26,7 +26,7 @@ return {
 								branch = handle:read("*l")
 								handle:close()
 							end
-
+ 
 							if branch and branch ~= "" then
 								return " " .. "" .. branch .. "  " .. "󰈔 " .. filename
 							else
