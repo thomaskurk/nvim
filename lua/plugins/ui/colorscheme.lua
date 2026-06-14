@@ -7,6 +7,10 @@ Everblush/nvim | everblush
 jpwol/thorn.nvim
 folke/tokyonight.nvim | tokyonight - moon storm night day
 ellisonleao/gruvbox.nvim
+rebelot/kanagawa.nvim | dragon wave lotus
+Mofiqul/vscode.nvim | dark light
+rose-pine/neovim | default moon dawn
+catppuccin/nvim | latte frappe macchiato mocha
 --]]
 local function apply_transparency()
 	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
@@ -16,11 +20,11 @@ local function apply_transparency()
 end
 return {
 	{
-		"everviolet/nvim",
+		"rebelot/kanagawa.nvim",
 		lazy = false,
 		priority = 1000,
 		config = function()
-			vim.cmd.colorscheme("evergarden-winter")
+			vim.cmd.colorscheme("kanagawa-dragon")
 			apply_transparency()
 		end,
 	},

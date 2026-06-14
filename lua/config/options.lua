@@ -5,6 +5,7 @@ vim.g.maplocalleader = " "
 vim.opt.relativenumber = true
 vim.opt.number = true
 vim.opt.showtabline = 0
+vim.g.netrw_bufsettings = 'noma nomod nu nobl nowrap ro'
 
 -- tabs = 4 spaces
 vim.opt.tabstop = 4

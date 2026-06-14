@@ -14,9 +14,8 @@ return {
 			require("mason-lspconfig").setup({
 				ensure_installed = {
 					"lua_ls",
-					"jsonls",
-					"cssls",
 					"pyright",
+                    "ruff",
 				},
 
 				automatic_installation = true,
@@ -69,18 +68,6 @@ return {
 				},
 			}
 
-			vim.lsp.config.jsonls = {
-				cmd = { "vscode-json-language-server", "--stdio" },
-				filetypes = { "json", "jsonc" },
-				root_markers = { ".git", "package.json" },
-			}
-
-			vim.lsp.config.cssls = {
-				cmd = { "vscode-css-language-server", "--stdio" },
-				filetypes = { "css", "scss", "sass" },
-				root_markers = { ".git", "package.json" },
-			}
-
 			--vim.lsp.config.qmlls = {
 			--	cmd = { "qmlls" },
 			--	filetypes = { "qml" },
@@ -110,6 +97,18 @@ return {
 				},
 			}
 
+			vim.lsp.config.ruff = {
+				cmd = { "ruff", "server" },
+				filetypes = { "python" },
+				root_markers = { "pyproject.toml", "ruff.toml", ".git" },
+				settings = {
+					ruff = {
+						-- Enable ruff format
+						format = true,
+					},
+				},
+			}
+
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 				callback = function(ev)
@@ -125,7 +124,7 @@ return {
 				end,
 			})
 
-			vim.lsp.enable("lua_ls", "jsonls", "cssls", "pyright")
+			vim.lsp.enable("lua_ls", "pyright", "ruff")
 
 			vim.diagnostic.config({
 				virtual_lines = false,

@@ -9,7 +9,7 @@ return {
 				json = { "prettier" },
 				css = { "prettier" },
 				qml = { "qmlformat" },
-				python = { "black" },
+				python = { "ruff" },
 			},
 			format = {
 				lsp_fallback = false,
