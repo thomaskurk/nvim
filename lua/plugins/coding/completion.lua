@@ -47,7 +47,14 @@ return {
 					completeopt = "menu,menuone,noinsert",
 					autocomplete = { cmp.TriggerEvent.TextChanged },
 				},
-				window = { documentation = cmp.config.window.bordered() },
+				window = {
+					documentation = cmp.config.window.bordered({
+						border = "rounded",
+					}),
+					completion = cmp.config.window.bordered({
+						border = "rounded",
+					}),
+				},
 				mapping = cmp.mapping.preset.insert({
 					["<CR>"] = cmp.mapping.confirm({ select = false }),
 					["<C-e>"] = cmp.mapping.abort(),
