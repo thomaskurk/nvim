@@ -69,11 +69,6 @@ vim.opt.matchpairs = "(:),{:},[:]"
 
 vim.opt.laststatus = 3
 
--- neotree
-vim.api.nvim_set_hl(0, "NeoTreeNormal", { link = "NormalFloat" })
-vim.api.nvim_set_hl(0, "NeoTreeNormalNC", { link = "NormalFloat" })
-vim.api.nvim_set_hl(0, "NeoTreeWinSeparator", { link = "WinSeparator" })
-
 -- lsp icons
 local signs = { Error = " ", Warn = " ", Hint = "󰠠 ", Info = " " }
 for type, icon in pairs(signs) do
