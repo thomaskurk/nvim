@@ -1,16 +1,20 @@
 --[[
-savq/melange-nvim | melange
-mhersson/everforest-dark-nvim | everforest
+-------- Green
 everviolet/nvim | evergarden - winter fall spring summer
+jpwol/thorn.nvim
+mhersson/everforest-dark-nvim | everforest
 xero/miasma.nvim | miasma
 Everblush/nvim | everblush
-jpwol/thorn.nvim
+-------- Purple / Pink
 folke/tokyonight.nvim | tokyonight - moon storm night day
-ellisonleao/gruvbox.nvim
-rebelot/kanagawa.nvim | dragon wave lotus
-Mofiqul/vscode.nvim | dark light
 rose-pine/neovim | default moon dawn
 catppuccin/nvim | latte frappe macchiato mocha
+-------- Brown
+savq/melange-nvim | melange
+ellisonleao/gruvbox.nvim
+-------- Classic
+rebelot/kanagawa.nvim | dragon wave lotus
+Mofiqul/vscode.nvim | dark light
 --]]
 local function apply_transparency()
 	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
@@ -20,11 +24,11 @@ local function apply_transparency()
 end
 return {
 	{
-		"rose-pine/neovim",
+		"jpwol/thorn.nvim",
 		lazy = false,
 		priority = 1000,
 		config = function()
-			vim.cmd.colorscheme("rose-pine-moon")
+			vim.cmd.colorscheme("thorn")
 			apply_transparency()
 		end,
 	},
@@ -40,14 +44,6 @@ return {
 }
 
 --[[
-
---	local cursor_line_nr_hl = vim.api.nvim_get_hl(0, { name = "CursorLineNr" })
---	vim.api.nvim_set_hl(0, "CursorLineNr", {
---		bg = "none",
---		fg = cursor_line_nr_hl and cursor_line_nr_hl.fg,
---		bold = true,
---	})
-
 SignColumn
 
 StatusLine
