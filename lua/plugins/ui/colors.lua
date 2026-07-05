@@ -24,11 +24,11 @@ local function apply_transparency()
 end
 return {
 	{
-		"jpwol/thorn.nvim",
+		"everviolet/nvim",
 		lazy = false,
 		priority = 1000,
 		config = function()
-			vim.cmd.colorscheme("thorn")
+			vim.cmd.colorscheme("evergarden-winter")
 			apply_transparency()
 		end,
 	},

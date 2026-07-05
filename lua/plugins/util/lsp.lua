@@ -15,7 +15,7 @@ return {
 				ensure_installed = {
 					"lua_ls",
 					"pyright",
-                    "ruff",
+					"ruff",
 				},
 
 				automatic_installation = true,
@@ -68,19 +68,28 @@ return {
 				},
 			}
 
-			--vim.lsp.config.qmlls = {
-			--	cmd = { "qmlls" },
-			--	filetypes = { "qml" },
-			--	root_markers = { ".git", "CMakeLists.txt", "*.qmlproject" },
-			--	settings = {
-			--		qt = {
-			--			diagnostics = {
-			--				unknownProperty = false,
-			--				missingImport = false,
-			--			},
-			--		},
-			--	},
-			--}
+		--	vim.lsp.config.qmlls = {
+		--		cmd = { "qmlls" },
+		--		filetypes = { "qml" },
+		--		root_markers = { ".git", "CMakeLists.txt", "*.qmlproject" },
+		--		settings = {
+		--			qt = {
+		--				diagnostics = {
+		--					unknownProperty = false,
+		--					missingImport = false,
+		--					unqualifiedAccess = false,
+		--				},
+		--			},
+		--		},
+		--		-- Alternative way to disable diagnostics
+		--		flags = {
+		--			debounce_text_changes = 150,
+		--		},
+		--		-- Use LspAttach to disable diagnostics for qml buffers
+		--		on_attach = function(client, bufnr)
+		--			vim.diagnostic.disable(bufnr)
+		--		end,
+		--	}
 
 			vim.lsp.config.pyright = {
 				cmd = { "pyright-langserver", "--stdio" },
