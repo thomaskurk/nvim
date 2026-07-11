@@ -25,11 +25,9 @@ local function apply_transparency()
 end
 return {
 	{
-		"ellisonleao/gruvbox.nvim",
-		lazy = false,
-		priority = 1000,
+		"sainnhe/gruvbox-material",
 		config = function()
-			vim.cmd.colorscheme("gruvbox")
+			vim.cmd.colorscheme("gruvbox-material")
 			apply_transparency()
 		end,
 	},
@@ -43,36 +41,3 @@ return {
 		},
 	},
 }
-
---[[
-SignColumn
-
-StatusLine
-StatusLineNC
-
-TabLine
-TabLineFill
-TabLineSel
-
-SnacksDashboard
-SnacksDashboardTitle
-SnacksDashboardIcon
-SnacksDashboardDesc
-SnacksDashboardKey
-
-VertSplit
-
-EndOfBuffer
-
-Folded
-FoldColumn
-
-MsgArea
-MsgSeparator
-
-SnacksNormal
-SnacksIndent
-SnacksScope
-
---]]
---
