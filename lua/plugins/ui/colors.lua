@@ -12,7 +12,7 @@ catppuccin/nvim | latte frappe macchiato mocha
 -------- Brown
 savq/melange-nvim | melange
 ellisonleao/gruvbox.nvim
-sainnhe/gruvbox-material | 
+sainnhe/gruvbox-material
 -------- Classic
 rebelot/kanagawa.nvim | dragon wave lotus
 Mofiqul/vscode.nvim | dark light
@@ -25,11 +25,11 @@ local function apply_transparency()
 end
 return {
 	{
-		"sainnhe/gruvbox-material",
+		"ellisonleao/gruvbox.nvim",
 		lazy = false,
 		priority = 1000,
 		config = function()
-			vim.cmd.colorscheme("gruvbox-material")
+			vim.cmd.colorscheme("gruvbox")
 			apply_transparency()
 		end,
 	},
