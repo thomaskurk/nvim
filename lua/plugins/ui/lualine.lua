@@ -1,6 +1,5 @@
 return {
 	"nvim-lualine/lualine.nvim",
-	event = "VeryLazy",
 	config = function()
 		require("lualine").setup({
 			options = {
@@ -49,7 +48,7 @@ return {
 				lualine_z = {
 					{
 						"location",
-						icon = "",
+						icon = "",
 						separator = { left = "", right = "" },
 						padding = { left = 1, right = 1 },
 					},
