@@ -20,6 +20,7 @@ Mofiqul/vscode.nvim | dark light
 local function apply_transparency()
 	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 	vim.api.nvim_set_hl(0, "LineNr", { fg = "#525252", bold = true })
+	vim.api.nvim_set_hl(0, "CursorLineNr", { bold = true })
 	vim.api.nvim_set_hl(0, "MsgArea", { bg = "none" })
 	vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })
 	vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "none" })
@@ -27,9 +28,9 @@ local function apply_transparency()
 end
 return {
 	{
-		"folke/tokyonight.nvim",
+		"sainnhe/gruvbox-material",
 		config = function()
-			vim.cmd.colorscheme("tokyonight-moon")
+			vim.cmd.colorscheme("gruvbox-material")
 			apply_transparency()
 		end,
 	},
