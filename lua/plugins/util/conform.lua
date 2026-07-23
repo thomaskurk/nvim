@@ -8,7 +8,7 @@ return {
 				lua = { "stylua" },
 				json = { "prettier" },
 				css = { "prettier" },
-				qml = { "qmlformat" },
+				qml = { "qmlfmt" },
 				python = { "ruff" },
 			},
 			format = {
