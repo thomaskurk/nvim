@@ -16,6 +16,7 @@ sainnhe/gruvbox-material
 -------- Classic
 rebelot/kanagawa.nvim | dragon wave lotus
 Mofiqul/vscode.nvim | dark light
+shaunsingh/nord.nvim | nord
 --]]
 local function apply_transparency()
 	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
@@ -28,9 +29,9 @@ local function apply_transparency()
 end
 return {
 	{
-		"sainnhe/gruvbox-material",
+		"shaunsingh/nord.nvim",
 		config = function()
-			vim.cmd.colorscheme("gruvbox-material")
+			vim.cmd.colorscheme("nord")
 			apply_transparency()
 		end,
 	},
