@@ -21,7 +21,7 @@ shaunsingh/nord.nvim | nord
 
 local function apply_transparency()
 	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-	vim.api.nvim_set_hl(0, "LineNr", { bold = true })
+	vim.api.nvim_set_hl(0, "LineNr", { fg = "#515151", bold = true })
 	vim.api.nvim_set_hl(0, "MsgArea", { bg = "none" })
 	vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })
 	vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "none" })
@@ -29,9 +29,9 @@ local function apply_transparency()
 end
 return {
 	{
-		"folke/tokyonight.nvim",
+		"rebelot/kanagawa.nvim",
 		config = function()
-			vim.cmd.colorscheme("tokyonight-storm")
+			vim.cmd.colorscheme("kanagawa-wave")
 			apply_transparency()
 		end,
 	},

@@ -26,7 +26,7 @@ return {
 							end
 
 							if branch and branch ~= "" then
-								return " " .. "" .. branch .. "  " .. "󰈔 " .. filename
+								return "  " .. "" .. branch .. "  " .. "󰈔 " .. filename
 							else
 								return "󰈔 " .. filename
 							end
