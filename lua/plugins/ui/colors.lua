@@ -18,10 +18,10 @@ rebelot/kanagawa.nvim | dragon wave lotus
 Mofiqul/vscode.nvim | dark light
 shaunsingh/nord.nvim | nord
 --]]
+
 local function apply_transparency()
 	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-	vim.api.nvim_set_hl(0, "LineNr", { fg = "#525252", bold = true })
-	vim.api.nvim_set_hl(0, "CursorLineNr", { bold = true })
+	vim.api.nvim_set_hl(0, "LineNr", { bold = true })
 	vim.api.nvim_set_hl(0, "MsgArea", { bg = "none" })
 	vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })
 	vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "none" })
@@ -29,9 +29,9 @@ local function apply_transparency()
 end
 return {
 	{
-		"shaunsingh/nord.nvim",
+		"folke/tokyonight.nvim",
 		config = function()
-			vim.cmd.colorscheme("nord")
+			vim.cmd.colorscheme("tokyonight-storm")
 			apply_transparency()
 		end,
 	},

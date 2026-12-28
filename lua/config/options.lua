@@ -5,7 +5,7 @@ vim.g.maplocalleader = " "
 vim.opt.relativenumber = true
 vim.opt.number = true
 vim.opt.showtabline = 0
-vim.g.netrw_bufsettings = 'noma nomod nu nobl nowrap ro'
+vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro"
 
 -- tabs = 4 spaces
 vim.opt.tabstop = 4
@@ -20,9 +20,10 @@ vim.opt.undofile = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.signcolumn = "yes"
-vim.opt.updatetime = 250
+vim.opt.updatetime = 100
 vim.opt.timeoutlen = 300
 vim.opt.ttimeoutlen = 10
+vim.opt.shortmess:append("I")
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 vim.opt.smoothscroll = true
@@ -69,6 +70,12 @@ vim.opt.matchpairs = "(:),{:},[:]"
 
 vim.opt.laststatus = 3
 
+-- Treat hyphenated words as a single word (ciw, dw, etc.)
+vim.opt.iskeyword:append("-")
+
+-- Backspace behavior
+vim.opt.backspace = "indent,eol,start"
+
 -- lsp icons
 local signs = { Error = " ", Warn = " ", Hint = "󰠠 ", Info = " " }
 for type, icon in pairs(signs) do
@@ -92,9 +99,20 @@ vim.diagnostic.config({
 })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
-    desc = "Highlight on yanked text",
-    group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+	desc = "Highlight on yanked text",
+	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
 	callback = function()
 		vim.hl.on_yank()
+	end,
+})
+
+-- Auto-resize quickfix window to its content (capped at 30% of screen height)
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "qf",
+	callback = function()
+		local info = vim.fn.getwininfo(vim.api.nvim_get_current_win())[1]
+		local n = info.loclist == 1 and #vim.fn.getloclist(0) or #vim.fn.getqflist()
+		local max = math.floor(vim.o.lines * 0.3)
+		vim.cmd.resize(math.max(3, math.min(n, max)))
 	end,
 })

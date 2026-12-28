@@ -14,45 +14,40 @@ return {
 			require("mason-lspconfig").setup({
 				ensure_installed = {
 					"lua_ls",
-					"pyright",
-					"ruff",
-                    "nil_ls"
+					"jsonls",
+					"cssls",
 				},
-
 				automatic_installation = true,
 			})
 		end,
 	},
 	{
 		"neovim/nvim-lspconfig",
-		dependencies = { "williamboman/mason-lspconfig.nvim" },
+		dependencies = {
+			"williamboman/mason-lspconfig.nvim",
+			"hrsh7th/cmp-nvim-lsp",
+		},
 		config = function()
-			local border = {
-				{ "╭", "FloatBorder" },
-				{ "─", "FloatBorder" },
-				{ "╮", "FloatBorder" },
-				{ "│", "FloatBorder" },
-				{ "╯", "FloatBorder" },
-				{ "─", "FloatBorder" },
-				{ "╰", "FloatBorder" },
-				{ "│", "FloatBorder" },
-			}
+			local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-			local orig_hover = vim.lsp.buf.hover
-			vim.lsp.buf.hover = function(opts)
+			-- Global rounded border for all LSP floats (hover, signature help, diagnostics)
+			local orig_open_floating_preview = vim.lsp.util.open_floating_preview
+			vim.lsp.util.open_floating_preview = function(contents, syntax, opts, ...)
 				opts = opts or {}
-				opts.border = border
-				return orig_hover(opts)
+				opts.border = opts.border or "rounded"
+				opts.max_width = opts.max_width or 80
+				opts.max_height = opts.max_height or 24
+				opts.wrap = opts.wrap ~= false
+				return orig_open_floating_preview(contents, syntax, opts, ...)
 			end
 
-			local orig_signature = vim.lsp.buf.signature_help
-			vim.lsp.buf.signature_help = function(opts)
-				opts = opts or {}
-				opts.border = border
-				return orig_signature(opts)
-			end
+			vim.lsp.config("*", {
+				root_markers = { ".git" },
+				capabilities = capabilities,
+			})
 
-			vim.lsp.config.lua_ls = {
+			-- Lua
+			vim.lsp.config("lua_ls", {
 				cmd = { "lua-language-server" },
 				filetypes = { "lua" },
 				root_markers = { ".luarc.json", ".luarc.jsonc", ".luacheckrc", ".git" },
@@ -67,56 +62,83 @@ return {
 						telemetry = { enable = false },
 					},
 				},
-			}
+			})
 
-			vim.lsp.config.pyright = {
-				cmd = { "pyright-langserver", "--stdio" },
-				filetypes = { "python" },
-				root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
+			-- JSON
+			vim.lsp.config("jsonls", {
+				cmd = { "vscode-json-language-server", "--stdio" },
+				filetypes = { "json", "jsonc" },
+				root_markers = { "package.json", ".git" },
+			})
+
+			-- CSS
+			vim.lsp.config("cssls", {
+				cmd = { "vscode-css-language-server", "--stdio" },
+				filetypes = { "css", "scss", "sass" },
+				root_markers = { "package.json", ".git" },
+			})
+
+			-- Nix
+			vim.lsp.config("nixd", {
+				cmd = { "nixd" },
+				cmd_env = vim.uv.getuid() == 0 and { NIX_REMOTE = "daemon" } or nil,
+				filetypes = { "nix" },
+				root_markers = { "flake.nix", "default.nix", ".git" },
 				settings = {
-					python = {
-						analysis = {
-							typeCheckingMode = "basic",
-							autoSearchPaths = true,
-							useLibraryCodeForTypes = true,
+					nixd = {
+						nixpkgs = {
+							expr = "import (builtins.getFlake (toString /home/thom17/NixDotfiles)).inputs.nixpkgs { }",
+						},
+						formatting = { command = { "alejandra" } },
+						options = {
+							nixos = {
+								expr = "(builtins.getFlake (toString /home/thom17/NixDotfiles)).nixosConfigurations.nixos.options",
+							},
 						},
 					},
 				},
-			}
-
-			vim.lsp.config.ruff = {
-				cmd = { "ruff", "server" },
-				filetypes = { "python" },
-				root_markers = { "pyproject.toml", "ruff.toml", ".git" },
-				settings = {
-					ruff = {
-						-- Enable ruff format
-						format = true,
-					},
-				},
-			}
-
-			vim.api.nvim_create_autocmd("LspAttach", {
-				group = vim.api.nvim_create_augroup("UserLspConfig", {}),
-				callback = function(ev)
-					local opts = { buffer = ev.buf }
-					vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-					vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-					vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
-					vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-					vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-					vim.keymap.set("n", "<leader>cf", function()
-						vim.lsp.buf.format({ async = true })
-					end, opts)
-				end,
 			})
 
-			vim.lsp.enable("lua_ls", "pyright", "ruff", "nil_ls")
+			-- Optional extra servers — uncomment the ones whose binaries you install via Nix
+			-- (e.g. clang-tools, gopls, rust-analyzer, typescript-language-server in home.packages)
+
+			-- vim.lsp.config("clangd", {
+			-- 	cmd = { "clangd" },
+			-- 	filetypes = { "c", "cpp", "objc", "objcpp" },
+			-- 	root_markers = { "compile_commands.json", ".clangd", "Makefile", ".git" },
+			-- })
+
+			-- vim.lsp.config("gopls", {
+			-- 	cmd = { "gopls" },
+			-- 	filetypes = { "go", "gomod", "gowork", "gotmpl" },
+			-- 	root_markers = { "go.mod", "go.work", ".git" },
+			-- 	settings = { gopls = { staticcheck = true } },
+			-- })
+
+			-- vim.lsp.config("rust_analyzer", {
+			-- 	cmd = { "rust-analyzer" },
+			-- 	filetypes = { "rust" },
+			-- 	root_markers = { "Cargo.toml", "rust-project.json", ".git" },
+			-- 	settings = { ["rust-analyzer"] = { cargo = { allFeatures = true } } },
+			-- })
+
+			-- vim.lsp.config("ts_ls", {
+			-- 	cmd = { "typescript-language-server", "--stdio" },
+			-- 	filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+			-- 	root_markers = { "package.json", "tsconfig.json", "jsconfig.json", ".git" },
+			-- })
 
 			vim.diagnostic.config({
 				virtual_lines = false,
 				virtual_text = { prefix = "●", spacing = 4 },
-				signs = true,
+				signs = {
+					text = {
+						[vim.diagnostic.severity.ERROR] = "✘",
+						[vim.diagnostic.severity.WARN] = "▲",
+						[vim.diagnostic.severity.HINT] = "⚑",
+						[vim.diagnostic.severity.INFO] = "»",
+					},
+				},
 				underline = { severity = { min = vim.diagnostic.severity.WARN } },
 				update_in_insert = false,
 				severity_sort = true,
@@ -127,6 +149,61 @@ return {
 					prefix = "",
 				},
 			})
+
+			vim.api.nvim_create_autocmd("LspAttach", {
+				group = vim.api.nvim_create_augroup("UserLspConfig", {}),
+				callback = function(ev)
+					local client = vim.lsp.get_client_by_id(ev.data.client_id)
+					local buf = ev.buf
+					local map = function(mode, lhs, rhs, desc)
+						vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc })
+					end
+
+					map("n", "K", vim.lsp.buf.hover, "Hover")
+					map("n", "gd", vim.lsp.buf.definition, "Definition")
+					map("n", "gD", vim.lsp.buf.declaration, "Declaration")
+					map("n", "gi", vim.lsp.buf.implementation, "Implementation")
+					map("n", "go", vim.lsp.buf.type_definition, "Type definition")
+					map("n", "gr", vim.lsp.buf.references, "References")
+					map("n", "gs", vim.lsp.buf.signature_help, "Signature help")
+					map("n", "gl", vim.diagnostic.open_float, "Line diagnostics")
+					map("n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+					map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
+					map("n", "<leader>cf", function()
+						vim.lsp.buf.format({ async = true })
+					end, "Format buffer")
+					map("n", "<F2>", vim.lsp.buf.rename, "Rename")
+					map({ "n", "x" }, "<F3>", function()
+						vim.lsp.buf.format({ async = true })
+					end, "Format")
+					map("n", "<F4>", vim.lsp.buf.code_action, "Code action")
+
+					-- Highlight symbol under cursor (once per buffer)
+					if
+						client
+						and client:supports_method("textDocument/documentHighlight")
+						and not vim.b[buf].lsp_document_highlight
+					then
+						vim.b[buf].lsp_document_highlight = true
+						local hl_group = vim.api.nvim_create_augroup("UserLspHighlight", { clear = false })
+						vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+							buffer = buf,
+							group = hl_group,
+							callback = vim.lsp.buf.document_highlight,
+						})
+						vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+							buffer = buf,
+							group = hl_group,
+							callback = vim.lsp.buf.clear_references,
+						})
+					end
+				end,
+			})
+
+			local servers = { "lua_ls", "jsonls", "cssls", "nixd" }
+			for _, server in ipairs(servers) do
+				pcall(vim.lsp.enable, server)
+			end
 		end,
 	},
 }

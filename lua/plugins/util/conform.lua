@@ -8,11 +8,17 @@ return {
 				lua = { "stylua" },
 				json = { "prettier" },
 				css = { "prettier" },
-				qml = { "qmlfmt" },
-				python = { "ruff" },
+				nix = { "alejandra" },
 			},
-			format = {
-				lsp_fallback = false,
+			default_format_opts = {
+				lsp_format = "fallback",
+			},
+			format_on_save = {
+				timeout_ms = 500,
+				lsp_format = "fallback",
+			},
+			format_after_save = {
+				lsp_format = "fallback",
 			},
 			notify_on_error = true,
 		},

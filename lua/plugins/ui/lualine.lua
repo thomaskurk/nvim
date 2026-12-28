@@ -4,12 +4,11 @@ return {
 		require("lualine").setup({
 			options = {
 				component_separators = "󰇝",
-				section_separators = { left = "", right = "" },
 				globalstatus = true,
 			},
 			sections = {
 				lualine_a = {
-					{ "mode", icon = "", separator = { left = "", right = "" }, right_padding = 2 },
+					{ "mode", icon = "", right_padding = 2 },
 				},
 				lualine_b = {
 					{
@@ -32,7 +31,6 @@ return {
 								return "󰈔 " .. filename
 							end
 						end,
-						separator = { left = "", right = "" },
 					},
 				},
 				lualine_c = { "diagnostics", "diff", "lsp_status" },
@@ -41,7 +39,6 @@ return {
 					{
 						"progress",
 						icon = "󰍉",
-						separator = { left = "", right = "" },
 						padding = { left = 1, right = 2 },
 					},
 				},
@@ -49,7 +46,6 @@ return {
 					{
 						"location",
 						icon = "",
-						separator = { left = "", right = "" },
 						padding = { left = 1, right = 1 },
 					},
 				},
