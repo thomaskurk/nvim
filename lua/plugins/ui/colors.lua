@@ -13,6 +13,8 @@ catppuccin/nvim | latte frappe macchiato mocha
 savq/melange-nvim | melange
 ellisonleao/gruvbox.nvim
 sainnhe/gruvbox-material
+-------- Red
+ficcdaf/ashen.nvim"
 -------- Classic
 rebelot/kanagawa.nvim | dragon wave lotus
 Mofiqul/vscode.nvim | dark light
@@ -21,7 +23,7 @@ shaunsingh/nord.nvim | nord
 
 local function apply_transparency()
 	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-	vim.api.nvim_set_hl(0, "LineNr", { fg = "#515151", bold = true })
+	vim.api.nvim_set_hl(0, "LineNr", { fg = "#515151", bg = "none", bold = true })
 	vim.api.nvim_set_hl(0, "MsgArea", { bg = "none" })
 	vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })
 	vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "none" })
@@ -29,9 +31,9 @@ local function apply_transparency()
 end
 return {
 	{
-		"rebelot/kanagawa.nvim",
+		"savq/melange-nvim",
 		config = function()
-			vim.cmd.colorscheme("kanagawa-wave")
+			vim.cmd.colorscheme("melange")
 			apply_transparency()
 		end,
 	},
