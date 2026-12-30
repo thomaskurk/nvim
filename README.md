@@ -38,7 +38,7 @@
 | **🧠 Native LSP** | Uses `vim.lsp.config` + `vim.lsp.enable`, rounded floating windows, document highlighting on `CursorHold`, and buffer-local LSP keys. |
 | **🌳 Treesitter** | Highlighting, indentation, and custom `af` / `if` function text objects. |
 | **⚡ Fast startup** | Lazy-loaded plugins, snacks dashboard disabled, `shortmess+=I` for a clean buffer. |
-| **🎨 Clean look** | Melange colorscheme with a transparency patch, custom Lualine, rounded popups, and inline color previews. |
+| **🎨 Clean look** | List of colorschemes with a transparency patch, custom Lualine, rounded popups, and inline color previews. |
 | **📝 Format on save** | `conform.nvim` formats Lua, Nix, Python, JSON, CSS, and Java; `nvim-lint` runs linters automatically. |
 | **🔍 Fuzzy everything** | Telescope pickers for files, buffers, grep, man pages, git, symbols, and the Neovim config itself. |
 | **🌿 Git workflow** | LazyGit, Fugitive, Telescope git pickers, and Undotree. |
