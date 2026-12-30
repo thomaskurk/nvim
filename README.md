@@ -119,18 +119,7 @@ home.packages = with pkgs; [
   git
   ripgrep
   fd
-  gnumake
-  gcc
   wl-clipboard
-  lua-language-server
-  stylua
-  nixd
-  alejandra
-  prettier
-  ruff
-  basedpyright
-  jdt-language-server
-  jdk21
   lazygit
   nodejs
   yarn
