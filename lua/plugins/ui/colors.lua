@@ -31,9 +31,9 @@ local function apply_transparency()
 end
 return {
 	{
-		"savq/melange-nvim",
+		"sainnhe/gruvbox-material",
 		config = function()
-			vim.cmd.colorscheme("melange")
+			vim.cmd.colorscheme("gruvbox-material")
 			apply_transparency()
 		end,
 	},
