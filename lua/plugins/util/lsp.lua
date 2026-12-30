@@ -41,6 +41,51 @@ return {
 				return orig_open_floating_preview(contents, syntax, opts, ...)
 			end
 
+			local function find_nixos_flake()
+				local env = vim.env.NIXOS_FLAKE
+				if env and env ~= "" then
+					return env
+				end
+
+				local candidates = {
+					-- Layout: <flake>/config/nvim -> <flake>
+					vim.fn.fnamemodify(vim.fn.resolve(vim.fn.stdpath("config")), ":h:h"),
+					vim.fn.expand("~/NixDotfiles"),
+					"/etc/nixos",
+				}
+
+				for _, candidate in ipairs(candidates) do
+					if vim.fn.filereadable(candidate .. "/flake.nix") == 1 then
+						return candidate
+					end
+				end
+
+				return nil
+			end
+
+			local nixos_host = vim.env.NIXOS_HOST or "nixos"
+			local nixos_flake = find_nixos_flake()
+
+			local nixd_settings = {
+				formatting = { command = { "alejandra" } },
+			}
+
+			if nixos_flake then
+				nixd_settings.nixpkgs = {
+					expr = string.format("import (builtins.getFlake %q).inputs.nixpkgs { }", nixos_flake),
+				}
+
+				nixd_settings.options = {
+					nixos = {
+						expr = string.format(
+							"(builtins.getFlake %q).nixosConfigurations.%q.options",
+							nixos_flake,
+							nixos_host
+						),
+					},
+				}
+			end
+
 			vim.lsp.config("*", {
 				root_markers = { ".git" },
 				capabilities = capabilities,
@@ -111,17 +156,7 @@ return {
 				filetypes = { "nix" },
 				root_markers = { "flake.nix", "default.nix", ".git" },
 				settings = {
-					nixd = {
-						nixpkgs = {
-							expr = "import (builtins.getFlake (toString /home/thom17/NixDotfiles)).inputs.nixpkgs { }",
-						},
-						formatting = { command = { "alejandra" } },
-						options = {
-							nixos = {
-								expr = "(builtins.getFlake (toString /home/thom17/NixDotfiles)).nixosConfigurations.nixos.options",
-							},
-						},
-					},
+					nixd = nixd_settings,
 				},
 			})
 
