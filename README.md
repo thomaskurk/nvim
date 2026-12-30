@@ -15,6 +15,23 @@
 
 ---
 
+## 📑 Table of Contents
+
+- [✨ Highlights](#highlights)
+- [📦 Requirements](#requirements)
+- [🚀 Installation](#installation)
+- [❄️ NixOS & Home Manager](#nixos-home-manager)
+- [⌨️ Keymaps](#keymaps)
+- [🧩 Plugin Stack](#plugin-stack)
+- [🧠 LSP, Formatting & Linting](#lsp-formatting-linting)
+- [🗂️ Project Layout](#project-layout)
+- [🛠️ Customization](#customization)
+- [🩺 Troubleshooting](#troubleshooting)
+- [📝 Notes](#notes)
+
+---
+
+<a id="highlights"></a>
 ## ✨ Highlights
 
 | | |
@@ -32,32 +49,7 @@
 
 ---
 
-## 🚀 Quick Start
-
-```bash
-# 1. Back up your existing config (if any)
-mv ~/.config/nvim ~/.config/nvim.bak
-
-# 2. Clone this repo
-git clone https://github.com/thomaskurk/nvim.git ~/.config/nvim
-
-# 3. Start Neovim — lazy.nvim bootstraps itself
-nvim
-```
-
-Then run:
-
-```vim
-:Lazy sync
-:TSUpdate
-:checkhealth
-```
-
-> [!TIP]
-> Most plugin keymaps are lazy-loaded. Press `<Space>` and wait a moment for `which-key` to show available groups.
-
----
-
+<a id="requirements"></a>
 ## 📦 Requirements
 
 | Requirement | Why |
@@ -91,6 +83,34 @@ Language tooling expected on `PATH`:
 
 ---
 
+<a id="installation"></a>
+## 🚀 Installation
+
+```bash
+# 1. Back up your existing config (if any)
+mv ~/.config/nvim ~/.config/nvim.bak
+
+# 2. Clone this repo
+git clone https://github.com/thomaskurk/nvim.git ~/.config/nvim
+
+# 3. Start Neovim — lazy.nvim bootstraps itself
+nvim
+```
+
+Then run:
+
+```vim
+:Lazy sync
+:TSUpdate
+:checkhealth
+```
+
+> [!TIP]
+> Most plugin keymaps are lazy-loaded. Press `<Space>` and wait a moment for `which-key` to show available groups.
+
+---
+
+<a id="nixos-home-manager"></a>
 ## ❄️ NixOS & Home Manager
 
 The cleanest setup on NixOS is to install language tooling through Nix and let Neovim use those binaries instead of Mason downloads.
@@ -139,6 +159,7 @@ xdg.configFile."nvim".source =
 
 ---
 
+<a id="keymaps"></a>
 ## ⌨️ Keymaps
 
 Leader is **Space**.
@@ -219,6 +240,7 @@ Available buffer-locally once an LSP client attaches:
 
 ---
 
+<a id="plugin-stack"></a>
 ## 🧩 Plugin Stack
 
 ### UI
@@ -278,6 +300,7 @@ Available buffer-locally once an LSP client attaches:
 
 ---
 
+<a id="lsp-formatting-linting"></a>
 ## 🧠 LSP, Formatting & Linting
 
 ### Language Servers
@@ -319,6 +342,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
 
 ---
 
+<a id="project-layout"></a>
 ## 🗂️ Project Layout
 
 ```text
@@ -372,6 +396,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
 
 ---
 
+<a id="customization"></a>
 ## 🛠️ Customization
 
 - **Add a plugin:** drop a `.lua` file under `lua/plugins/ui`, `lua/plugins/coding`, or `lua/plugins/util`. `lazy.lua` imports all three directories automatically.
@@ -384,6 +409,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
 
 ---
 
+<a id="troubleshooting"></a>
 ## 🩺 Troubleshooting
 
 | Symptom | Try |
@@ -401,6 +427,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
 
 ---
 
+<a id="notes"></a>
 ## 📝 Notes
 
 - This is a personal, opinionated config.
