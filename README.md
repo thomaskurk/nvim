@@ -9,8 +9,6 @@
 [![NixOS](https://img.shields.io/badge/NixOS-Flake-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org/)
 [![Lazy.nvim](https://img.shields.io/badge/Plugin_Manager-lazy.nvim-ffcc00?style=for-the-badge)](https://github.com/folke/lazy.nvim)
 
-`Neovim 0.11+` · `lazy.nvim` · `Native LSP` · `Treesitter` · `Wayland-ready` · `NixOS-first`
-
 </div>
 
 ---
