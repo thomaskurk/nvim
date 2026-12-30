@@ -11,6 +11,7 @@ return {
 				"c",
 				"rust",
 				"go",
+				"java",
 				"python",
 				"nix",
 			},

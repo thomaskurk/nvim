@@ -9,6 +9,16 @@ return {
 				json = { "prettier" },
 				css = { "prettier" },
 				nix = { "alejandra" },
+				python = { "ruff_organize_imports", "ruff_format" },
+				java = { "open_javafmt" },
+
+				formatters = {
+					open_javafmt = {
+						command = "open-java-format",
+						args = { "-" }, -- verify with `open-java-format --help`
+						stdin = true,
+					},
+				},
 			},
 			default_format_opts = {
 				lsp_format = "fallback",

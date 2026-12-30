@@ -64,6 +64,32 @@ return {
 				},
 			})
 
+			-- Java
+			vim.lsp.config("jdtls", {
+				cmd = { "jdtls" },
+				filetypes = { "java" },
+				root_markers = { ".git", "pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle" },
+			})
+
+			-- Python: basedpyright (types/navigation)
+			vim.lsp.config("basedpyright", {
+				cmd = { "basedpyright-langserver", "--stdio" },
+				filetypes = { "python" },
+				root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
+				settings = {
+					basedpyright = {
+						disableOrganizeImports = true, -- ruff handles imports
+					},
+				},
+			})
+
+			-- Python: ruff server (lint + imports)
+			vim.lsp.config("ruff", {
+				cmd = { "ruff", "server" },
+				filetypes = { "python" },
+				root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+			})
+
 			-- JSON
 			vim.lsp.config("jsonls", {
 				cmd = { "vscode-json-language-server", "--stdio" },
@@ -200,7 +226,15 @@ return {
 				end,
 			})
 
-			local servers = { "lua_ls", "jsonls", "cssls", "nixd" }
+			local servers = {
+				"lua_ls",
+				"jsonls",
+				"cssls",
+				"nixd",
+				"jdtls",
+				"basedpyright",
+				"ruff",
+			}
 			for _, server in ipairs(servers) do
 				pcall(vim.lsp.enable, server)
 			end
