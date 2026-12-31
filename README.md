@@ -409,7 +409,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
     │   │   ├── treesitter.lua   # nvim-treesitter
     │   │   └── vimbegood.lua    # vim-be-good
     │   ├── ui/
-    │   │   ├── colors.lua # Colorscheme list + transparency
+    │   │   ├── colors.lua       # Colorscheme list + transparency
     │   │   ├── lualine.lua      # Statusline
     │   │   ├── nui.lua          # Popup helpers
     │   │   ├── snacks.lua       # Indent guides & utilities
