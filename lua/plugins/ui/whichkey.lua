@@ -92,7 +92,7 @@ return {
 
 			-- Quit
 			{ "<leader>qq", desc = "Quit all" },
-			{ "<leader>qw", desc = "Save and quit" },
+			{ "<leader>wq", desc = "Save and quit" },
 
 			-- Reload
 			{ "<leader>rl", desc = "Reload config" },

@@ -21,6 +21,7 @@
 - [❄️ NixOS & Home Manager](#nixos-home-manager)
 - [⌨️ Keymaps](#keymaps)
 - [🧩 Plugin Stack](#plugin-stack)
+- [🎨 Colorschemes](#colorschemes)
 - [🧠 LSP, Formatting & Linting](#lsp-formatting-linting)
 - [🗂️ Project Layout](#project-layout)
 - [🛠️ Customization](#customization)
@@ -38,7 +39,7 @@
 | **🧠 Native LSP** | Uses `vim.lsp.config` + `vim.lsp.enable`, rounded floating windows, document highlighting on `CursorHold`, and buffer-local LSP keys. |
 | **🌳 Treesitter** | Highlighting, indentation, and custom `af` / `if` function text objects. |
 | **⚡ Fast startup** | Lazy-loaded plugins, snacks dashboard disabled, `shortmess+=I` for a clean buffer. |
-| **🎨 Clean look** | List of colorschemes with a transparency patch, custom Lualine, rounded popups, and inline color previews. |
+| **🎨 Clean look** | 15-scheme shortlist with Gruvbox Material as default, a transparency patch, custom Lualine, rounded popups, and inline color previews. |
 | **📝 Format on save** | `conform.nvim` formats Lua, Nix, Python, JSON, CSS, and Java; `nvim-lint` runs linters automatically. |
 | **🔍 Fuzzy everything** | Telescope pickers for files, buffers, grep, man pages, git, symbols, and the Neovim config itself. |
 | **🌿 Git workflow** | LazyGit, Fugitive, Telescope git pickers, and Undotree. |
@@ -50,18 +51,30 @@
 <a id="requirements"></a>
 ## 📦 Requirements
 
+### Core
+
+Everything here is needed to run the config comfortably:
+
 | Requirement | Why |
 |---|---|
 | **Neovim 0.11+** | `vim.lsp.config`, `vim.lsp.enable`, `vim.hl.on_yank`, `vim.uv` |
 | **Git** | Cloning plugins through `lazy.nvim` |
 | **Nerd Font** | Icons throughout the UI (author uses JetBrainsMono Nerd Font) |
-| **Clipboard provider** | `wl-clipboard` on Wayland, `xclip` on X11; OSC52 works over SSH |
-| **`make` + C compiler** | Builds `telescope-fzf-native.nvim` |
+| **Clipboard tool** | `wl-clipboard` on Wayland or `xclip` on X11; OSC52 works over SSH |
 | **`ripgrep`** | Telescope live grep |
-| **`fd`** | Optional faster file finding |
-| **`lazygit`** | LazyGit integration |
-| **`nodejs` + `yarn`** | Building `markdown-preview.nvim` |
-| **`tree-sitter` CLI** | If Treesitter parsers need local compilation |
+| **`make` + C compiler** | Builds `telescope-fzf-native.nvim` |
+
+### Optional
+
+Nothing below is required to start Neovim. Add only what you use:
+
+- **Convenience:** `fd` (faster file finding), `lazygit` (LazyGit), `nodejs` + `yarn` (Markdown preview), `tree-sitter` CLI (local parser builds)
+- **Lua:** `lua-language-server`, `stylua`
+- **Nix:** `nixd`, `alejandra`
+- **Python:** `basedpyright`, `ruff`
+- **Java:** `jdtls`, `jdk21`, `open-java-format`
+- **JSON / CSS:** `vscode-json-language-server`, `vscode-css-language-server`, `prettier`
+- **Linters:** `eslint`, `markdownlint`, `yamllint`
 
 Language tooling expected on `PATH`:
 
@@ -111,34 +124,36 @@ Then run:
 <a id="nixos-home-manager"></a>
 ## ❄️ NixOS & Home Manager
 
-The cleanest setup on NixOS is to install language tooling through Nix and let Neovim use those binaries instead of Mason downloads.
+The config works with a very small NixOS package set. Language tooling is optional — install only what you actually edit.
 
 ```nix
 home.packages = with pkgs; [
+  # Core
   neovim
   git
   ripgrep
-  fd
   wl-clipboard
-  lazygit
-  nodejs
-  yarn
+  gnumake
+  gcc
+
+  # Optional convenience
+  # fd
+  # lazygit
+  # nodejs
+  # yarn
+
+  # Optional language tooling — uncomment what you use
+  # lua-language-server
+  # stylua
+  # nixd
+  # alejandra
+  # prettier
+  # ruff
+  # basedpyright
+  # jdt-language-server
+  # jdk21
+  # open-java-format
 ];
-
-# Additional but useful packages
-fd
-gnumake
-gcc
-lua-language-server
-stylua
-nixd
-alejandra
-prettier
-ruff
-basedpyright
-jdt-language-server
-jdk21
-
 ```
 
 Live-link this repo into your Home Manager config:
@@ -150,7 +165,7 @@ xdg.configFile."nvim".source =
 ```
 
 > [!NOTE]
-> `nixd` automatically finds the NixOS flake from this config's location (`<flake>/config/nvim`), `~/NixDotfiles`, or `/etc/nixos`, and defaults to the `nixos` configuration. Override with:
+> `nixd` automatically finds your NixOS flake from this config's location (`<flake>/config/nvim`), `~/NixDotfiles`, or `/etc/nixos`, and defaults to the `nixos` configuration. Override with:
 >
 > ```bash
 > export NIXOS_FLAKE=/path/to/your/flake
@@ -247,7 +262,7 @@ Available buffer-locally once an LSP client attaches:
 
 | Plugin | Role |
 |---|---|
-| `sainnhe/gruvbox-material` | Active colorscheme with transparency patch |
+| `sainnhe/gruvbox-material` | Default colorscheme — see [Colorschemes](#colorschemes) for alternatives |
 | `brenoprata10/nvim-highlight-colors` | Inline hex/named color previews |
 | `nvim-lualine/lualine.nvim` | Custom statusline with git branch, diagnostics, LSP |
 | `MunifTanjim/nui.nvim` | Popup, input, and menu helpers |
@@ -299,6 +314,32 @@ Available buffer-locally once an LSP client attaches:
 | `lua/sitter.lua` | Treesitter bootstrap, query directives, `af`/`if` text objects |
 
 ---
+
+<a id="colorschemes"></a>
+## 🎨 Colorschemes
+
+The active default is **Gruvbox Material** with a transparency patch. `lua/plugins/ui/colors.lua` has this shortlist in comments; switch by changing the plugin spec and `vim.cmd.colorscheme(...)`.
+
+| Scheme | Plugin / variants |
+|---|---|
+| **Gruvbox Material** | `sainnhe/gruvbox-material` — **default** |
+| Evergarden | `everviolet/nvim` — winter, fall, spring, summer |
+| Thorn | `jpwol/thorn.nvim` |
+| Everforest | `mhersson/everforest-dark-nvim` |
+| Miasma | `xero/miasma.nvim` |
+| Everblush | `Everblush/nvim` |
+| TokyoNight | `folke/tokyonight.nvim` — moon, storm, night, day |
+| Rose Pine | `rose-pine/neovim` — main, moon, dawn |
+| Catppuccin | `catppuccin/nvim` — latte, frappe, macchiato, mocha |
+| Melange | `savq/melange-nvim` |
+| Gruvbox | `ellisonleao/gruvbox.nvim` |
+| Ashen | `ficcdaf/ashen.nvim` |
+| Kanagawa | `rebelot/kanagawa.nvim` — wave, dragon, lotus |
+| VSCode | `Mofiqul/vscode.nvim` — dark, light |
+| Nord | `shaunsingh/nord.nvim` |
+
+> [!TIP]
+> Only the selected scheme is installed by `lazy.nvim`; to try another, replace the `gruvbox-material` spec in `lua/plugins/ui/colors.lua` and update `vim.cmd.colorscheme(...)`.
 
 <a id="lsp-formatting-linting"></a>
 ## 🧠 LSP, Formatting & Linting
@@ -368,7 +409,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
     │   │   ├── treesitter.lua   # nvim-treesitter
     │   │   └── vimbegood.lua    # vim-be-good
     │   ├── ui/
-    │   │   ├── colors.lua       # Custom theme + transparency
+    │   │   ├── colors.lua # Colorscheme list + transparency
     │   │   ├── lualine.lua      # Statusline
     │   │   ├── nui.lua          # Popup helpers
     │   │   ├── snacks.lua       # Indent guides & utilities
