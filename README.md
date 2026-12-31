@@ -142,8 +142,6 @@ xdg.configFile."nvim".source =
 > export NIXOS_HOST=your-hostname
 > ```
 
-`lazy-lock.json` is generated in the config directory and is intentionally ignored by Git.
-
 ---
 
 <a id="keymaps"></a>
@@ -335,7 +333,6 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
 ```text
 ~/.config/nvim/
 ├── init.lua                     # Entry point
-├── .gitignore                   # Ignores lazy-lock.json
 ├── after/
 │   └── ftplugin/
 │       ├── jsonc.lua            # 2-space indent for JSONC
@@ -379,7 +376,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
     └── sitter.lua               # Treesitter helpers & text objects
 ```
 
-`lazy-lock.json` is generated on first sync and ignored by Git.
+`lazy-lock.json` is generated on first sync
 
 ---
 
@@ -419,8 +416,6 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
 
 - This is a personal, opinionated config.
 - OSC52 works over SSH; local clipboard requires a terminal/display clipboard tool.
-- Plugin versions follow upstream because `lazy-lock.json` is ignored. Remove it from `.gitignore` if you want reproducible plugin versions.
-- `nixd` auto-detects the flake path and host; override with `NIXOS_FLAKE` and `NIXOS_HOST` when needed.
 - Built for Neovim 0.11+.
 
 <div align="center">
