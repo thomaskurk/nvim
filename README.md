@@ -124,6 +124,21 @@ home.packages = with pkgs; [
   nodejs
   yarn
 ];
+
+# Additional but useful packages
+fd
+gnumake
+gcc
+lua-language-server
+stylua
+nixd
+alejandra
+prettier
+ruff
+basedpyright
+jdt-language-server
+jdk21
+
 ```
 
 Live-link this repo into your Home Manager config:
@@ -154,7 +169,7 @@ Leader is **Space**.
 | Key | Action |
 |---|---|
 | `<leader>w` | Save file |
-| `<leader>qw` | Save and quit |
+| `<leader>wq` | Save and quit |
 | `<leader>qq` | Quit all |
 | `<leader>e` | Open file explorer (Netrw) |
 | `<leader>p` / `<leader>y` / `<leader>d` | Clipboard paste / yank / delete without yanking |
@@ -232,7 +247,7 @@ Available buffer-locally once an LSP client attaches:
 
 | Plugin | Role |
 |---|---|
-| `savq/melange-nvim` | Active colorscheme with transparency patch |
+| `sainnhe/gruvbox-material` | Active colorscheme with transparency patch |
 | `brenoprata10/nvim-highlight-colors` | Inline hex/named color previews |
 | `nvim-lualine/lualine.nvim` | Custom statusline with git branch, diagnostics, LSP |
 | `MunifTanjim/nui.nvim` | Popup, input, and menu helpers |
@@ -312,7 +327,7 @@ Available buffer-locally once an LSP client attaches:
 | Python | `ruff_organize_imports`, `ruff_format` |
 | Java | `open_javafmt` → `open-java-format` |
 
-Formatting runs on save with a 500 ms timeout and LSP fallback. Manual formatting: `<leader>qf`.
+Formatting runs on save with a 500 ms timeout and LSP fallback. Manual formatting: `<leader>cF`.
 
 ### Linters (`nvim-lint`)
 
@@ -333,6 +348,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
 ```text
 ~/.config/nvim/
 ├── init.lua                     # Entry point
+├── lazy-lock.json               # Pinned plugin versions
 ├── after/
 │   └── ftplugin/
 │       ├── jsonc.lua            # 2-space indent for JSONC
@@ -352,7 +368,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
     │   │   ├── treesitter.lua   # nvim-treesitter
     │   │   └── vimbegood.lua    # vim-be-good
     │   ├── ui/
-    │   │   ├── colors.lua       # Melange + transparency
+    │   │   ├── colors.lua       # Custom theme + transparency
     │   │   ├── lualine.lua      # Statusline
     │   │   ├── nui.lua          # Popup helpers
     │   │   ├── snacks.lua       # Indent guides & utilities
@@ -376,7 +392,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
     └── sitter.lua               # Treesitter helpers & text objects
 ```
 
-`lazy-lock.json` is generated on first sync
+`lazy-lock.json` is tracked in Git so plugin versions stay pinned. Run `:Lazy sync` after pulling and commit the updated lockfile.
 
 ---
 

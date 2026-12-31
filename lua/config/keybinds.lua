@@ -57,7 +57,7 @@ end, { desc = "Source current file" })
 keymap("n", "<leader>rl", "<cmd>source ~/.config/nvim/init.lua<cr>", { desc = "Reload config" })
 
 -- Make in cwd
-keymap("n", "<leader>mm", "<cmd>make<CR>", { desc = "Run make" })
+keymap("n", "<leader>cm", "<cmd>make<CR>", { desc = "Run make" })
 
 -- LSP health
 keymap("n", "<leader>li", ":checkhealth vim.lsp<CR>", { desc = "LSP health" })

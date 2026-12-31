@@ -33,7 +33,7 @@ return {
 		},
 		keys = {
 			{
-				"<leader>qf",
+				"<leader>cF",
 				function()
 					require("conform").format({ async = true, lsp_fallback = false })
 				end,
@@ -41,7 +41,7 @@ return {
 				desc = "Format buffer",
 			},
 			{
-				"<leader>qf",
+				"<leader>cF",
 				function()
 					local start_pos = vim.api.nvim_buf_get_mark(0, "<")
 					local end_pos = vim.api.nvim_buf_get_mark(0, ">")

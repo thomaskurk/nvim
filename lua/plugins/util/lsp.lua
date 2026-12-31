@@ -222,7 +222,7 @@ return {
 					map("n", "gr", vim.lsp.buf.references, "References")
 					map("n", "gs", vim.lsp.buf.signature_help, "Signature help")
 					map("n", "gl", vim.diagnostic.open_float, "Line diagnostics")
-					map("n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+					map("n", "<leader>cr", vim.lsp.buf.rename, "Rename symbol")
 					map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
 					map("n", "<leader>cf", function()
 						vim.lsp.buf.format({ async = true })
