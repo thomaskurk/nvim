@@ -219,4 +219,4 @@ function M.generate_doc()
 	vim.cmd("startinsert!")
 end
 
-vim.keymap.set("n", "<leader>nd", M.generate_doc)
+vim.keymap.set("n", "<leader>cD", M.generate_doc, { desc = "Generate doc comment" })

@@ -1,12 +1,12 @@
 local keymap = vim.keymap.set
 
 -- Save / quit
-keymap("n", "<leader>w", ":w<CR>", { desc = "Save file" })
-keymap("n", "<leader>wq", ":wq<CR>", { desc = "Save and quit file" })
-keymap("n", "<leader>qq", ":qall<CR>", { desc = "Quit" })
+keymap("n", "<leader>w", "<cmd>w<CR>", { desc = "Save file" })
+keymap("n", "<leader>wq", "<cmd>wq<CR>", { desc = "Save and quit" })
+keymap("n", "<leader>qq", "<cmd>qall<CR>", { desc = "Quit all" })
 
 -- Netrw
-keymap("n", "<leader>cd", ":Ex<CR>", { desc = "Open netrw" })
+keymap("n", "<leader>e", "<cmd>Ex<CR>", { desc = "Open file explorer" })
 
 -- Clipboard
 keymap("v", "p", '"_dP', { desc = "Paste without overwriting register" })
@@ -32,7 +32,7 @@ keymap("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 keymap("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 -- Quickfix / location list
-keymap("n", "<leader>fq", vim.diagnostic.setloclist, { desc = "Open diagnostic quickfix list" })
+keymap("n", "<leader>lq", vim.diagnostic.setloclist, { desc = "Open diagnostic quickfix list" })
 keymap("n", "<leader>co", ":copen<CR>", { silent = true, desc = "Quickfix open" })
 keymap("n", "<leader>cl", ":cclose<CR>", { silent = true, desc = "Quickfix close" })
 keymap("n", "<leader>cn", ":cnext<CR>zz", { desc = "Quickfix next" })

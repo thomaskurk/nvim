@@ -64,8 +64,8 @@ return {
 		},
 		{ "<leader>gc", "<cmd>Telescope git_commits<CR>", desc = "Git commits" },
 		{ "<leader>gS", "<cmd>Telescope git_status<CR>", desc = "Git status" },
-		{ "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", desc = "Document symbols" },
-		{ "<leader>ws", "<cmd>Telescope lsp_workspace_symbols<CR>", desc = "Workspace symbols" },
+		{ "<leader>ld", "<cmd>Telescope lsp_document_symbols<CR>", desc = "Document symbols" },
+		{ "<leader>lw", "<cmd>Telescope lsp_workspace_symbols<CR>", desc = "Workspace symbols" },
 	},
 	opts = function()
 		local actions = require("telescope.actions")

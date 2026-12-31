@@ -15,7 +15,7 @@ return {
 			},
 		},
 		keys = {
-			{ "<leader>st", "<cmd>TodoTelescope<CR>", desc = "Find TODOs" },
+			{ "<leader>ft", "<cmd>TodoTelescope<CR>", desc = "Find TODOs" },
 		},
 	},
 }

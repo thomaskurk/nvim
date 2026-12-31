@@ -18,7 +18,7 @@ return {
 			{ "P", "<Plug>(YankyPutBefore)", desc = "Put before cursor" },
 			{ "gp", "<Plug>(YankyGPutAfter)", desc = "Put after selection" },
 			{ "gP", "<Plug>(YankyGPutBefore)", desc = "Put before selection" },
-			{ "<leader>sy", "<cmd>Telescope yank_history<CR>", desc = "Yank History" },
+			{ "<leader>Y", "<cmd>Telescope yank_history<CR>", desc = "Yank history" },
 		},
 		config = function(_, opts)
 			require("yanky").setup(opts)
