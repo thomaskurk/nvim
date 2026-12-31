@@ -31,9 +31,9 @@ local function apply_transparency()
 end
 return {
 	{
-		"sainnhe/gruvbox-material",
+		"shaunsingh/nord.nvim",
 		config = function()
-			vim.cmd.colorscheme("gruvbox-material")
+			vim.cmd.colorscheme("nord")
 			apply_transparency()
 		end,
 	},
