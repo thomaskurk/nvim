@@ -18,6 +18,8 @@ keymap({ "n", "v" }, "<leader>d", '"_d', { desc = "Delete without yanking" })
 keymap("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
 keymap("i", "jj", "<Esc>", { desc = "Exit insert mode" })
 keymap("i", "<C-c>", "<Esc>", { desc = "Exit insert mode (Ctrl-C)" })
+keymap("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move highlighted lines up" })
+keymap("v", "K", ":m '>-2<CR>gv=gv", { desc = "Move highlighted lines down" })
 
 keymap("n", "<C-d>", "<C-d>zz", { desc = "Scroll down, keep cursor centered" })
 keymap("n", "<C-u>", "<C-u>zz", { desc = "Scroll up, keep cursor centered" })
