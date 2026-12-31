@@ -156,34 +156,31 @@ Leader is **Space**.
 | Key | Action |
 |---|---|
 | `<leader>w` | Save file |
-| `<leader>wq` | Save and quit |
+| `<leader>qw` | Save and quit |
 | `<leader>qq` | Quit all |
-| `<leader>cd` | Open Netrw explorer |
+| `<leader>e` | Open file explorer (Netrw) |
 | `<leader>p` / `<leader>y` / `<leader>d` | Clipboard paste / yank / delete without yanking |
+| `<leader>O` | OSC52 yank |
+| `<leader>Y` | Telescope yank history |
 | `p` (visual) | Paste without overwriting the unnamed register |
 | `jj` (insert) | Leave insert mode |
 | `Q` | Disable Ex mode |
 | `n` / `N` | Next/previous search result, centered |
 | `J` | Join lines while keeping cursor position |
 | `J` / `K` (visual) | Move selected lines down/up |
-| `<leader>fq` | Send diagnostics to location list |
 | `<leader>co` / `cl` | Open/close quickfix |
 | `<leader>cn` / `cp` | Quickfix next/previous |
 | `<leader>k` / `<leader>j` | Location list next/previous |
 | `<leader>s` | Replace word under cursor on current line |
 | `<leader>x` | Make current file executable |
 | `<leader>rl` | Reload Neovim config |
-| `<leader>mm` | Run `make` in current directory |
-| `<leader>li` | Open `:checkhealth vim.lsp` |
+| `<leader>cm` | Run `make` in current directory |
 | `<leader>cc` | Prompt for compile command, run it, send errors to quickfix |
-| `<leader>qf` | Format buffer with `conform.nvim` |
-| `<leader>qf` (visual) | Format selection with LSP |
-| `<leader>ft` | Toggle floating terminal |
+| `<leader>cF` | Format buffer with `conform.nvim` |
+| `<leader>cD` | Generate a doc comment for the function under the cursor |
+| `<leader>tt` | Toggle floating terminal |
 | `<leader>th` / `<leader>tu` | Hide/unhide sticky context header |
-| `<leader>nd` | Generate doc comment for function under cursor |
-| `<leader>oy` | OSC52 yank |
-| `<leader>sy` | Telescope yank history |
-| `<leader>gg` | LazyGit |
+| `<leader>gg` | Open LazyGit |
 
 ### Telescope
 
@@ -198,10 +195,11 @@ Leader is **Space**.
 | `<leader>fh` | Help tags |
 | `<leader>fm` | Man pages |
 | `<leader>fi` | Find in Neovim config |
+| `<leader>ft` | Find TODOs |
 | `<leader>gc` | Git commits |
 | `<leader>gS` | Git status |
-| `<leader>ds` | Document symbols |
-| `<leader>ws` | Workspace symbols |
+| `<leader>ld` | Document symbols |
+| `<leader>lw` | Workspace symbols |
 
 ### LSP
 
@@ -214,7 +212,9 @@ Available buffer-locally once an LSP client attaches:
 | `gi` / `go` | Implementation / type definition |
 | `gr` / `gs` | References / signature help |
 | `gl` | Line diagnostics |
-| `<leader>rn` | Rename symbol |
+| `<leader>li` | Open `:checkhealth vim.lsp` |
+| `<leader>lq` | Send diagnostics to location list |
+| `<leader>cr` | Rename symbol |
 | `<leader>ca` | Code action |
 | `<leader>cf` | Format buffer with LSP |
 | `<F2>` | Rename |
@@ -223,7 +223,7 @@ Available buffer-locally once an LSP client attaches:
 
 ### Which-key groups
 
-`<leader>f` → **Find** · `<leader>g` → **Git** · `<leader>c` → **Code**
+`<leader>c` → **Code** · `<leader>f` → **Find** · `<leader>g` → **Git** · `<leader>l` → **LSP** · `<leader>q` → **Quit** · `<leader>r` → **Reload** · `<leader>t` → **Terminal / Context**
 
 ---
 
@@ -408,7 +408,7 @@ Runs on `BufWritePost`, `BufReadPost`, and `InsertLeave`:
 | Treesitter errors | `:TSUpdate` or `:TSInstall <parser>` |
 | `telescope-fzf-native` build fails | Install `make` and a C compiler |
 | Markdown preview build fails | Install `nodejs` and `yarn`, or disable the plugin |
-| Clipboard over SSH | Use `<leader>oy`; inside tmux set `vim.g.oscyank_term = "tmux"` in `oscyank.lua` |
+| Clipboard over SSH | Use `<leader>O`; inside tmux set `vim.g.oscyank_term = "tmux"` in `oscyank.lua` |
 | Java formatting errors | Install `open-java-format` or remove the `java` entry from `conform.lua` |
 | `nixd` missing NixOS options | Set `NIXOS_FLAKE` and `NIXOS_HOST`, or check that `~/NixDotfiles/flake.nix` exists |
 
